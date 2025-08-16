@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Path Genius</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-12">
+            <div>
+                <h1 class="text-3xl font-bold gradient-text">CareerPath<span class="text-white">Genius</span></h1>
+                <p class="text-gray-400">AI-powered career guidance</p>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="p-2 rounded-full bg-gray-800 hover:bg-gray-700">
+                    <i class="fas fa-moon text-yellow-300"></i>
+                </button>
+                <button id="saved-btn" class="px-4 py-2 bg-primary-600 hover:bg-primary-700 rounded-lg flex items-center">
+                    <i class="fas fa-bookmark mr-2"></i> Saved
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Form Section -->
+            <section id="form-section" class="mb-12">
+                <div class="bg-gray-800 rounded-xl p-6 shadow-lg">
+                    <h2 class="text-2xl font-bold mb-6 gradient-text">Discover Your Ideal Career Path</h2>
+                    <form id="career-form" class="space-y-6">
+                        <div>
+                            <label for="skills" class="block text-sm font-medium text-gray-300 mb-2">Your Skills (comma separated)</label>
+                            <input type="text" id="skills" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-primary-500 focus:border-primary-500" placeholder="e.g., Python, communication, design, problem solving">
+                        </div>
+                        
+                        <div>
+                            <label for="interests" class="block text-sm font-medium text-gray-300 mb-2">Your Interests (comma separated)</label>
+                            <input type="text" id="interests" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-primary-500 focus:border-primary-500" placeholder="e.g., technology, art, finance, healthcare">
+                        </div>
+                        
+                        <div>
+                            <label for="goals" class="block text-sm font-medium text-gray-300 mb-2">Your Career Goals (comma separated)</label>
+                            <input type="text" id="goals" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-primary-500 focus:border-primary-500" placeholder="e.g., data scientist, UI/UX designer, entrepreneur">
+                        </div>
+                        
+                        <div class="flex justify-end">
+                            <button type="submit" id="submit-btn" class="px-6 py-3 bg-primary-600 hover:bg-primary-700 rounded-lg font-medium flex items-center">
+                                <span id="submit-text">Get Career Recommendations</span>
+                                <span id="spinner" class="hidden ml-2">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Results Section (Initially Hidden) -->
+            <section id="results-section" class="hidden mb-12">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold gradient-text">Your Career Recommendations</h2>
+                    <button id="new-search-btn" class="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg">
+                        <i class="fas fa-redo mr-2"></i> New Search
+                    </button>
+                </div>
+                
+                <div id="career-results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Career cards will be inserted here by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Saved Section (Initially Hidden) -->
+            <section id="saved-section" class="hidden mb-12">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold gradient-text">Your Saved Career Paths</h2>
+                    <button id="back-to-form-btn" class="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg">
+                        <i class="fas fa-arrow-left mr-2"></i> Back to Form
+                    </button>
+                </div>
+                
+                <div id="saved-results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Saved career cards will be inserted here by JavaScript -->
+                </div>
+                
+                <div id="no-saved" class="text-center py-12 bg-gray-800 rounded-xl">
+                    <i class="fas fa-bookmark text-4xl text-gray-500 mb-4"></i>
+                    <h3 class="text-xl font-medium text-gray-400">No saved career paths yet</h3>
+                    <p class="text-gray-500 mt-2">Your saved recommendations will appear here</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-16 pt-8 border-t border-gray-800 text-center text-gray-400">
+            <p>CareerPathGenius - AI-powered career guidance</p>
+            <p class="mt-2 text-sm">Built with HTML, CSS, and JavaScript</p>
+        </footer>
+    </div>
+
+    <!-- Career Card Template (Hidden) -->
+    <template id="career-card-template">
+        <div class="career-card bg-gray-800 rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 fade-in">
+            <div class="flex justify-between items-start mb-4">
+                <h3 class="text-xl font-bold text-primary-400 career-title">Career Title</h3>
+                <button class="save-btn p-2 text-gray-400 hover:text-yellow-400">
+                    <i class="far fa-bookmark"></i>
+                </button>
+            </div>
+            <div class="mb-4">
+                <h4 class="text-sm font-medium text-gray-300 mb-2">Required Skills:</h4>
+                <div class="required-skills flex flex-wrap gap-2">
+                    <!-- Skills will be inserted here -->
+                </div>
+            </div>
+            <div class="mb-4">
+                <h4 class="text-sm font-medium text-gray-300 mb-2">Learning Roadmap:</h4>
+                <div class="roadmap space-y-4 pl-6">
+                    <!-- Roadmap steps will be inserted here -->
+                </div>
+            </div>
+            <div>
+                <h4 class="text-sm font-medium text-gray-300 mb-2">Recommended Resources:</h4>
+                <div class="resources space-y-2">
+                    <!-- Resources will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="script.js"></script>
+</body>
+</html>
