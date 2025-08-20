@@ -7,16 +7,16 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
-    <style>
-        
-    </style>
+    <!-- Google Fonts included in styles.css -->
 </head>
 <body class="bg-gray-900 text-gray-100 min-h-screen">
-    <div class="container mx-auto px-4 py-8">
+    <!-- Stars Background Animation -->
+    <div class="stars" id="stars-bg"></div>
+    <div class="container mx-auto px-4 py-8 big-entrance">
         <!-- Header -->
         <header class="flex justify-between items-center mb-12">
             <div>
-                <h1 class="text-3xl font-bold gradient-text">CareerPath<span class="text-white">Genius</span></h1>
+                <h1 class="gradient-text">CareerPath<span class="text-white">Genius</span></h1>
                 <p class="text-gray-400">AI-powered career guidance</p>
             </div>
             <div class="flex items-center space-x-4">
@@ -33,7 +33,7 @@
         <main>
             <!-- Form Section -->
             <section id="form-section" class="mb-12">
-                <div class="bg-gray-800 rounded-xl p-6 shadow-lg">
+                <div class="card section">
                     <h2 class="text-2xl font-bold mb-6 gradient-text">Discover Your Ideal Career Path</h2>
                     <form id="career-form" class="space-y-6">
                         <div>
@@ -90,7 +90,7 @@
                     <!-- Saved career cards will be inserted here by JavaScript -->
                 </div>
                 
-                <div id="no-saved" class="text-center py-12 bg-gray-800 rounded-xl">
+                <div id="no-saved" class="text-center py-12 card section">
                     <i class="fas fa-bookmark text-4xl text-gray-500 mb-4"></i>
                     <h3 class="text-xl font-medium text-gray-400">No saved career paths yet</h3>
                     <p class="text-gray-500 mt-2">Your saved recommendations will appear here</p>
@@ -107,7 +107,7 @@
 
     <!-- Career Card Template (Hidden) -->
     <template id="career-card-template">
-        <div class="career-card bg-gray-800 rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 fade-in">
+    <div class="career-card card fade-in">
             <div class="flex justify-between items-start mb-4">
                 <h3 class="text-xl font-bold text-primary-400 career-title">Career Title</h3>
                 <button class="save-btn p-2 text-gray-400 hover:text-yellow-400">
@@ -136,5 +136,23 @@
     </template>
 
     <script src="script.js"></script>
+    <script>
+    // Stars animation JS
+    function createStars(numStars = 80) {
+        const starsBg = document.getElementById('stars-bg');
+        for (let i = 0; i < numStars; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 2 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.top = `${Math.random() * 100}vh`;
+            star.style.left = `${Math.random() * 100}vw`;
+            star.style.animationDuration = `${1.5 + Math.random() * 2}s`;
+            starsBg.appendChild(star);
+        }
+    }
+    document.addEventListener('DOMContentLoaded', createStars);
+    </script>
 </body>
 </html>
